@@ -37,6 +37,7 @@ int key_to_button(int keyboard_key)
         case KEYCODE_MENU:
             return BUTTON_MENU;
         case KEYCODE_DPAD_CENTER:
+        case KEYCODE_ENTER: /* center button on devices without touchscreen */
             return BUTTON_DPAD_CENTER;
         case KEYCODE_VOLUME_UP:
             return BUTTON_VOL_UP;
@@ -84,6 +85,12 @@ unsigned dpad_to_button(int keyboard_key)
             return BUTTON_DPAD_LEFT|BUTTON_REL;
         case KEYCODE_DPAD_RIGHT:
             return BUTTON_DPAD_RIGHT|BUTTON_REL;
+        /* Innioasis Y1: with its stock key layout the wheel sends these two
+         * (counterclockwise/clockwise). A headset sending them also scrolls. */
+        case KEYCODE_MEDIA_PLAY:
+            return BUTTON_DPAD_UP|BUTTON_REL;
+        case KEYCODE_MEDIA_PAUSE:
+            return BUTTON_DPAD_DOWN|BUTTON_REL;
         default:
             return BUTTON_NONE;
     }

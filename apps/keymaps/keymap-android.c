@@ -60,7 +60,12 @@ static const struct button_mapping button_context_wps[]  = {
     { ACTION_WPS_VOLUP,         BUTTON_VOL_UP|BUTTON_REPEAT,    BUTTON_NONE },
     { ACTION_WPS_VOLDOWN,       BUTTON_VOL_DOWN,                BUTTON_NONE },
     { ACTION_WPS_VOLDOWN,       BUTTON_VOL_DOWN|BUTTON_REPEAT,  BUTTON_NONE },
-    
+    /* devices with a wheel and a center button instead of touchscreen */
+    { ACTION_WPS_VOLDOWN,       BUTTON_DPAD_UP|BUTTON_REL,      BUTTON_NONE },
+    { ACTION_WPS_VOLUP,         BUTTON_DPAD_DOWN|BUTTON_REL,    BUTTON_NONE },
+    { ACTION_WPS_MENU,          BUTTON_DPAD_CENTER|BUTTON_REL,  BUTTON_DPAD_CENTER },
+    { ACTION_WPS_CONTEXT,       BUTTON_DPAD_CENTER|BUTTON_REPEAT, BUTTON_DPAD_CENTER },
+
     LAST_ITEM_IN_LIST
 }; /* button_context_wps */
 
