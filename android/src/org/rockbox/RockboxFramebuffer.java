@@ -58,7 +58,12 @@ public class RockboxFramebuffer extends SurfaceView
 
     private void update(ByteBuffer framebuffer)
     {
-        SurfaceHolder holder = getHolder();                            
+        /* If the surface exists before native code starts (slow startup),
+         * drawing can begin before surfaceChanged() creates the bitmap. An
+         * exception here stays pending in JNI and crashes the next JNI call */
+        if (btm == null)
+            return;
+        SurfaceHolder holder = getHolder();
         Canvas c = holder.lockCanvas();
         if (c == null)
 			return;
@@ -73,7 +78,9 @@ public class RockboxFramebuffer extends SurfaceView
     
     private void update(ByteBuffer framebuffer, Rect dirty)
     {
-        SurfaceHolder holder = getHolder();         
+        if (btm == null)
+            return;
+        SurfaceHolder holder = getHolder();
         Canvas c = holder.lockCanvas(dirty);
         
         if (c == null)
