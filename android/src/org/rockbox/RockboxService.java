@@ -38,6 +38,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.IBinder;
 import android.os.ResultReceiver;
+import android.os.SystemClock;
 import android.view.KeyEvent;
 
 /* This class is used as the main glue between java and c.
@@ -149,6 +150,19 @@ public class RockboxService extends Service
         return START_STICKY;
     }
 
+    /* Blocks the calling (non UI) thread until the storage is mounted.
+     * Gives up after 30 seconds, e.g. if it is shared over USB */
+    private void waitForExternalStorage()
+    {
+        for (int i = 0; i < 300; i++)
+        {
+            if (Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState()))
+                return;
+            SystemClock.sleep(100);
+        }
+        Logger.d("external storage not mounted, starting without it");
+    }
+
     private void startService()
     {
         final Object lock = new Object();
@@ -183,6 +197,10 @@ public class RockboxService extends Service
                     putResult(RESULT_LIB_LOADED, bdata);
                     lock.notify();
                 }
+
+                /* As home screen, Rockbox starts at boot before the SD card
+                 * is mounted: without it the user settings are not loaded */
+                waitForExternalStorage();
 
                 if (doExtract)
                 {
