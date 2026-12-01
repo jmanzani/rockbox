@@ -533,6 +533,10 @@ drivers/tuner/stfm1000.c
 drivers/rds.c
 #endif /* HAVE_RDS_CAP */
 #endif /* PLATFORM_NATIVE */
+#if defined(HAVE_RDS_CAP) && (CONFIG_PLATFORM & PLATFORM_ANDROID)
+/* the RDS layer is also used by the FM driver of Android devices */
+drivers/rds.c
+#endif /* HAVE_RDS_CAP && PLATFORM_ANDROID */
 #endif /* CONFIG_TUNER */
 #endif /* !BOOTLOADER */
 

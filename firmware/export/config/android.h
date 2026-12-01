@@ -73,6 +73,11 @@
 #define CONFIG_TUNER MTKFM
 #define INPUT_SRC_CAPS SRC_CAP_FMRADIO
 
+/* The driver of the chip decodes the RDS; the tuner layer pushes the station
+ * name and the radio text to the RDS layer */
+#define HAVE_RDS_CAP
+#define CONFIG_RDS RDS_CFG_PUSH
+
 /* define this if the target has volume keys which can be used in the lists */
 #define HAVE_VOLUME_IN_LIST
 

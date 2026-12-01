@@ -43,7 +43,12 @@ char* default_radio_skin(enum screen_type screen)
     (void)screen;
     static char default_fms[] =
         "%s%?Ti<%Ti. |>%?Tn<%Tn|%Tf>\n"
+#ifdef HAVE_RDS_CAP
+        /* the name of the station (RDS) before the frequency, when there is one */
+        "%Sx(Station:) %?ty<%ty - |>%tf MHz\n"
+#else
         "%Sx(Station:) %tf MHz\n"
+#endif
         "%?St(force fm mono)<%Sx(Force Mono)|%?ts<%Sx(Stereo)|%Sx(Mono)>>\n"
         "%Sx(Mode:) %?tm<%Sx(Scan)|%Sx(Preset)>\n"
 #ifdef HAVE_RADIO_RSSI
@@ -51,8 +56,7 @@ char* default_radio_skin(enum screen_type screen)
 #endif
         "%pb\n"
 #ifdef HAVE_RDS_CAP
-        "\n%s%ty\n"
-        "%s%tz\n"
+        "\n%s%tz\n"
 #endif
         ;
     return default_fms;
