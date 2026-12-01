@@ -50,10 +50,12 @@ Java_org_rockbox_RockboxKeyboardInput_put_1result(JNIEnv *env, jobject this,
     semaphore_release(&kbd_wakeup);
 }
 
-static void kdb_init(void)
+static jmethodID        kbd_is_usable;
+static jmethodID        kbd_can_type;
+
+static void kdb_load(void)
 {
     JNIEnv e = *env_ptr;
-    static jmethodID kbd_is_usable;
     if (RockboxKeyboardInput_class == NULL)
     {
         semaphore_init(&kbd_wakeup, 1, 0);
@@ -73,7 +75,15 @@ static void kdb_init(void)
                                        "Ljava/lang/String;)V");
         kbd_is_usable = e->GetMethodID(env_ptr, RockboxKeyboardInput_class,
                                        "is_usable", "()Z");
+        kbd_can_type = e->GetMethodID(env_ptr, RockboxKeyboardInput_class,
+                                      "can_type", "()Z");
     }
+}
+
+static void kdb_init(void)
+{
+    JNIEnv e = *env_ptr;
+    kdb_load();
 
     /* need to get it every time incase the activity died/restarted */
     while (!e->CallBooleanMethod(env_ptr, RockboxKeyboardInput_instance,
@@ -89,6 +99,20 @@ int kbd_input(char* text, int buflen, ucschar_t *kbd)
     jstring ok_text     = e->NewStringUTF(env_ptr, str(LANG_KBD_OK));
     jstring cancel_text = e->NewStringUTF(env_ptr, str(LANG_KBD_CANCEL));
     const char *utf8_string;
+
+    /* Without a way to type (e.g. the Innioasis Y1, which has a wheel and
+     * buttons only) the dialog cannot be answered and this thread would wait
+     * for ever. Keep the proposed text, as if the user had accepted it. */
+    kdb_load();
+    if (!e->CallBooleanMethod(env_ptr, RockboxKeyboardInput_instance,
+                                                            kbd_can_type))
+    {
+        e->DeleteLocalRef(env_ptr, str);
+        e->DeleteLocalRef(env_ptr, ok_text);
+        e->DeleteLocalRef(env_ptr, cancel_text);
+        return 0;
+    }
+
     kdb_init();
 
     e->CallVoidMethod(env_ptr, RockboxKeyboardInput_instance,kbd_inputfunc,
