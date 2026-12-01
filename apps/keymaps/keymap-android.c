@@ -145,6 +145,15 @@ static const struct button_mapping button_context_pitchscreen[]  = {
 
 
 static const struct button_mapping button_context_radio[]  = {
+    /* devices with a wheel: it sets the volume, as in the WPS. The previous,
+     * next and play keys are handled by the radio screen itself */
+    { ACTION_SETTINGS_DEC,      BUTTON_DPAD_UP|BUTTON_REL,        BUTTON_NONE },
+    { ACTION_SETTINGS_INC,      BUTTON_DPAD_DOWN|BUTTON_REL,      BUTTON_NONE },
+    { ACTION_FM_MENU,           BUTTON_DPAD_CENTER|BUTTON_REL,    BUTTON_DPAD_CENTER },
+    { ACTION_FM_PRESET,         BUTTON_DPAD_CENTER|BUTTON_REPEAT, BUTTON_DPAD_CENTER },
+    { ACTION_FM_EXIT,           BUTTON_BACK|BUTTON_REL,           BUTTON_BACK },
+    { ACTION_FM_STOP,           BUTTON_BACK|BUTTON_REPEAT,        BUTTON_BACK },
+
     LAST_ITEM_IN_LIST__NEXTLIST(CONTEXT_SETTINGS)
 }; /* button_context_radio */
 

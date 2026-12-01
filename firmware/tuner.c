@@ -97,6 +97,12 @@ void tuner_init(void)
                         stfm1000_get,
                         stfm1000_init())
     #endif
+    #if (CONFIG_TUNER & MTKFM)
+        TUNER_TYPE_CASE(MTKFM,
+                        mtkfm_set,
+                        mtkfm_get,
+                        mtkfm_init())
+    #endif
     }
 }
 

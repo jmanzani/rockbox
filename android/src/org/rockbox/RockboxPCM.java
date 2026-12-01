@@ -297,6 +297,7 @@ public class RockboxPCM extends AudioTrack
         */
 
         float fraction = 1 - (volume / -990.0f);
+        RockboxFM.setVolume(fraction); /* the radio has its own stream */
         int streamvolume = (int)Math.ceil(maxstreamvolume * fraction);
         if (streamvolume > 0) {
             float streamfraction = (float)streamvolume / maxstreamvolume;

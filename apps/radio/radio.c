@@ -96,6 +96,10 @@
 #define FM_NEXT_PRESET
 #define FM_RECORD
 
+#elif (CONFIG_KEYPAD == ANDROID_PAD)
+#define FM_PRESET
+#define FM_MODE
+
 #endif
 
 static int curr_freq; /* current frequency in Hz */
@@ -526,6 +530,31 @@ void radio_screen(void)
                 update_type = SKIN_REFRESH_NON_STATIC;
                 break;
 
+#if (CONFIG_KEYPAD == ANDROID_PAD)
+            /* Previous/next keys: seek a station, or step through presets.
+             * Left to the default handler they would control the playlist */
+            case BUTTON_MULTIMEDIA_PREV:
+            case BUTTON_MULTIMEDIA_NEXT:
+            {
+                int dir = button == BUTTON_MULTIMEDIA_PREV ? -1 : 1;
+                if (radio_mode != RADIO_SCAN_MODE)
+                {
+                    preset_next(dir);
+                    end_search();
+                    talk = true;
+                }
+                else
+                {
+                    if (search_dir == 0 && radio_status == FMRADIO_PLAYING)
+                        tuner_set(RADIO_MUTE, 1);
+                    search_dir = dir;
+                }
+                update_type = SKIN_REFRESH_ALL;
+                break;
+            }
+
+            case BUTTON_MULTIMEDIA_PLAYPAUSE:
+#endif /* ANDROID_PAD */
             case ACTION_FM_PLAY:
                 if (radio_status == FMRADIO_PLAYING)
                     radio_pause();

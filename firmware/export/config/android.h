@@ -68,6 +68,11 @@
 #define HAVE_MULTIMEDIA_KEYS
 #define CONFIG_KEYPAD ANDROID_PAD
 
+/* FM radio of MediaTek devices. Elsewhere /dev/fm cannot be opened and the
+ * radio is not shown in the menu */
+#define CONFIG_TUNER MTKFM
+#define INPUT_SRC_CAPS SRC_CAP_FMRADIO
+
 /* define this if the target has volume keys which can be used in the lists */
 #define HAVE_VOLUME_IN_LIST
 

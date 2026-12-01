@@ -145,6 +145,11 @@ extern int (*tuner_get)(int setting);
 #include "stfm1000.h"
 #endif
 
+/* MediaTek FM receiver, through /dev/fm */
+#if (CONFIG_TUNER & MTKFM)
+#include "mtkfm.h"
+#endif
+
 #if defined(SIMULATOR)
 #undef tuner_set
 int tuner_set(int setting, int value);
